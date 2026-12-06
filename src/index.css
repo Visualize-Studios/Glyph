@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Inter", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-lyrics {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.lyric-line-ellipsis {
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.lyrics-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lyrics-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lyrics-scroll::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
+}
+
+@keyframes glyph-hud-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hud-fade-in {
+  animation: glyph-hud-fade-in 250ms ease-out both;
+}
+
+@keyframes eq-bounce-1 {
+  0%, 100% { transform: scaleY(0.28); }
+  45% { transform: scaleY(0.95); }
+  75% { transform: scaleY(0.5); }
+}
+
+@keyframes eq-bounce-2 {
+  0%, 100% { transform: scaleY(0.85); }
+  35% { transform: scaleY(0.32); }
+  70% { transform: scaleY(1); }
+}
+
+@keyframes eq-bounce-3 {
+  0%, 100% { transform: scaleY(0.42); }
+  50% { transform: scaleY(0.98); }
+  80% { transform: scaleY(0.35); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transition: transform 250ms ease-out, opacity 250ms ease-out;
+}
+
+.eq-bar-idle {
+  transform: scaleY(0.22);
+  opacity: 0.45;
+}
+
+.eq-bar-playing-1 { animation: eq-bounce-1 740ms ease-in-out infinite; }
+.eq-bar-playing-2 { animation: eq-bounce-2 620ms ease-in-out infinite; }
+.eq-bar-playing-3 { animation: eq-bounce-3 810ms ease-in-out infinite; }

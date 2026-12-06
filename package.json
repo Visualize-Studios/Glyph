@@ -1,0 +1,99 @@
+{
+  "name": "glyph",
+  "productName": "Glyph",
+  "description": "Translucent always-on-top Windows desktop lyrics overlay",
+  "version": "1.0.0",
+  "author": "Visualize Studios",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:vite": "vite --port 5173 --strictPort",
+    "build:electron": "node scripts/build-electron.mjs",
+    "typecheck": "tsc && tsc -p tsconfig.electron.json --noEmit",
+    "dev": "node scripts/build-electron.mjs && concurrently -k --success command-electron -n vite,electron \"npm run dev:vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 node scripts/launch-electron.mjs\"",
+    "build": "npm run typecheck && node scripts/build-electron.mjs && vite build",
+    "prebuild:win": "npm run typecheck && node scripts/build-electron.mjs",
+    "build:win": "vite build && electron-builder --win",
+    "start": "npm run build && node scripts/launch-electron.mjs",
+    "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.visualizestudios.glyph",
+    "productName": "Glyph",
+    "copyright": "Copyright © 2026 Visualize Studios",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "dist/intro.mp4"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Glyph",
+      "artifactName": "Glyph-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Glyph-${version}-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.8.1",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "wait-on": "^9.5.1"
+  }
+}
